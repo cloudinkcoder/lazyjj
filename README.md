@@ -159,6 +159,7 @@ See more in [keybindings.md](docs/keybindings.md)
 3. Run with `cargo run`
 4. Build with `cargo build --release` (output in `target/release`)
 5. You can point it to another jj repo with `--path`: `cargo run -- --path ~/other-repo`
+6. Install `lazyjj` with `cargo install --path .`
 
 ### Logging/Tracing
 
