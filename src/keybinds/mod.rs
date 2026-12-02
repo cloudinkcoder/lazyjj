@@ -99,6 +99,7 @@ impl FromStr for Shortcut {
                 "ctrl" => modifiers |= KeyModifiers::CONTROL,
                 "shift" => modifiers |= KeyModifiers::SHIFT,
                 "enter" => key = Some(KeyCode::Enter),
+                "space" => key = Some(KeyCode::Char(' ')),
                 "esc" => key = Some(KeyCode::Esc),
                 "left" => key = Some(KeyCode::Left),
                 "right" => key = Some(KeyCode::Right),
@@ -137,6 +138,7 @@ impl Display for Shortcut {
             parts.push("Shift".to_string());
         }
         let k = match self.key {
+            KeyCode::Char(' ') => "Space".to_string(),
             KeyCode::Enter => "Enter".to_string(),
             KeyCode::Left => "Left".to_string(),
             KeyCode::Right => "Right".to_string(),
@@ -203,6 +205,7 @@ mod tests {
                 Ok(Shortcut::new_mod_key(ctrl_shift, KeyCode::F(25))),
             ),
             ("enter", Ok(Shortcut::new_key(KeyCode::Enter))),
+            ("space", Ok(Shortcut::new_key(KeyCode::Char(' ')))),
             (
                 "ctrl+enter",
                 Ok(Shortcut::new_mod_key(ctrl, KeyCode::Enter)),
